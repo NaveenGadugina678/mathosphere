@@ -1057,15 +1057,15 @@
           wireLines = new THREE.LineSegments(wireGeo, wireMat);
 
           /* One highlighted pale-yellow cross-section circle with olive outline */
-          const ringGeo = new THREE.TorusGeometry(r + 0.012, 0.032, 12, 48);
+          const ringGeo = new THREE.TorusGeometry(r + 0.012, 0.026, 12, 48);
           crossRing = new THREE.Mesh(ringGeo, ringFillMat);
           crossRing.position.set(R, 0, 0);
-          crossRing.rotation.y = Math.PI / 2;
+          crossRing.rotation.x = Math.PI / 2;
 
           const outlinePts = [];
           for (let j = 0; j <= 48; j++) {
             const v = (j / 48) * Math.PI * 2;
-            outlinePts.push(new THREE.Vector3(R + (r + 0.048) * Math.cos(v), 0, (r + 0.048) * Math.sin(v)));
+            outlinePts.push(new THREE.Vector3(R + (r + 0.040) * Math.cos(v), 0, (r + 0.040) * Math.sin(v)));
           }
           const outlineGeo = new THREE.BufferGeometry().setFromPoints(outlinePts);
           crossOutline = new THREE.Line(outlineGeo, ringOutlineMat);
