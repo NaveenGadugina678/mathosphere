@@ -54,7 +54,8 @@ export const TOPICS = [
     title: 'Fourier series and the Gibbs phenomenon',
     tag: 'Analysis',
     summary: 'Adding sine harmonics toward a square wave and watching the 9% corner overshoot persist.',
-    status: 'planned',
+    status: 'ready',
+    hasMath: true,
     prerequisites: [],
     related: ['riemann-vs-lebesgue']
   },
@@ -63,9 +64,10 @@ export const TOPICS = [
     title: 'Monte Carlo volume estimator',
     tag: 'Analysis',
     summary: 'Estimating area and high-dimensional volume by counting random darts inside a shape.',
-    status: 'planned',
-    prerequisites: [],
-    related: ['lebesgue-measure']
+    status: 'ready',
+    hasMath: true,
+    prerequisites: ['lebesgue-measure'],
+    related: ['riemann-vs-lebesgue']
   },
   {
     slug: 'parametric-surface-explorer',
