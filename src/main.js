@@ -1,4 +1,4 @@
-import { el, getTheme } from './lib/dom.js';
+import { el, getTheme, createLogoMark } from './lib/dom.js';
 import { renderMathElements } from './lib/loaders.js';
 import { TOPICS, TOPIC_MAP } from './registry.js';
 
@@ -62,7 +62,10 @@ function unmountCurrent() {
 
 function renderTopbar(title) {
   topbarNavEl.replaceChildren();
-  topbarNavEl.appendChild(el('a', { className: 'brand-link', href: '#', textContent: 'Mathosphere' }));
+  const brandKids = title
+    ? [createLogoMark(24, 'ms-logo-topbar'), 'Mathosphere']
+    : ['Mathosphere'];
+  topbarNavEl.appendChild(el('a', { className: 'brand-link', href: '#' }, brandKids));
   if (title) {
     topbarNavEl.append(
       el('span', { className: 'crumb-sep', 'aria-hidden': 'true', textContent: '/' }),
@@ -91,7 +94,10 @@ function getHomeNodes() {
   const randomizedTopics = shuffleTopics(TOPICS);
 
   const intro = el('section', { className: 'reading-col' }, [
-    el('h1', { className: 'page-title', textContent: 'Mathosphere' }),
+    el('div', { className: 'home-brand' }, [
+      createLogoMark(54, 'ms-logo-home'),
+      el('h1', { className: 'page-title', textContent: 'Mathosphere' })
+    ]),
     el('p', {
       className: 'page-summary',
       textContent: 'A personal visual mathematics notebook made public — one interactive picture and a short explanation per topic.'

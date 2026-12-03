@@ -78,6 +78,62 @@ export function svgEl(tag, attrs, children) {
 }
 
 /**
+ * Builds the transparent Mathosphere armillary-staircase SVG emblem.
+ */
+export function createLogoMark(size = 24, clipId = 'ms-logo-clip') {
+  const svg = svgEl('svg', {
+    class: 'brand-logo',
+    width: size,
+    height: size,
+    viewBox: '0 0 100 100',
+    fill: 'none',
+    'aria-hidden': 'true'
+  });
+  const defs = svgEl('defs', null, [
+    svgEl('clipPath', { id: clipId }, [
+      svgEl('ellipse', {
+        cx: 47, cy: 48, rx: 26.5, ry: 20.5,
+        transform: 'rotate(-40 47 48)'
+      })
+    ])
+  ]);
+  const inner = svgEl('g', { 'clip-path': `url(#${clipId})` }, [
+    svgEl('rect', { x: 14, y: 14, width: 72, height: 72, fill: PALETTE.sage }),
+    svgEl('path', {
+      d: 'M31 76 L31 56 L41 56 L41 46 L52 46 L52 36 L78 36 L78 76 Z',
+      fill: PALETTE.yellow
+    }),
+    svgEl('path', { d: 'M58 22 L78 22 L78 36 L58 36 Z', fill: PALETTE.aqua }),
+    svgEl('line', {
+      x1: 31, y1: 56, x2: 31, y2: 76,
+      class: 'logo-stroke-faint', 'stroke-width': 0.9
+    })
+  ]);
+  svg.append(
+    defs,
+    inner,
+    svgEl('circle', { cx: 50, cy: 50, r: 35, class: 'logo-stroke', 'stroke-width': 1.85 }),
+    svgEl('circle', { cx: 49.2, cy: 50.7, r: 35.4, class: 'logo-stroke-soft', 'stroke-width': 1.25 }),
+    svgEl('ellipse', {
+      cx: 47, cy: 48, rx: 26.5, ry: 20.5,
+      transform: 'rotate(-40 47 48)', class: 'logo-stroke', 'stroke-width': 1.6
+    }),
+    svgEl('ellipse', {
+      cx: 52.5, cy: 52, rx: 30.5, ry: 19.5,
+      transform: 'rotate(-42 52.5 52)', class: 'logo-stroke', 'stroke-width': 1.55
+    }),
+    svgEl('ellipse', {
+      cx: 49, cy: 44, rx: 28, ry: 15,
+      transform: 'rotate(-24 49 44)', class: 'logo-stroke', 'stroke-width': 1.45
+    }),
+    svgEl('line', { x1: 73.5, y1: 26.5, x2: 81, y2: 19, class: 'logo-stroke', 'stroke-width': 1.6, 'stroke-linecap': 'round' }),
+    svgEl('line', { x1: 25.5, y1: 74.5, x2: 17, y2: 83, class: 'logo-stroke', 'stroke-width': 1.6, 'stroke-linecap': 'round' }),
+    svgEl('line', { x1: 80, y1: 50, x2: 91, y2: 50, class: 'logo-stroke', 'stroke-width': 1.6, 'stroke-linecap': 'round' })
+  );
+  return svg;
+}
+
+/**
  * Builds the live stage readout bar and returns a keyed updater.
  */
 export function createReadout(stage, items) {
