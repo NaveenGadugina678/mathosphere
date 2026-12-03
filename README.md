@@ -7,18 +7,29 @@ A personal visual mathematics notebook made public — one interactive picture a
 ## Design principles
 - **One idea per topic.** One visual and a short explanation per page.
 - **Quiet reading room.** Pale green / deep olive / aqua / sage / pale yellow palette, system fonts only, no accounts, no ads, no tracking.
-- **Fast by default.** Single-file Stage A static site (`index.html`), lazy-loading `three.js` only for 3D topics and `KaTeX` only for pages with formulas.
+- **Fast by default.** Native ES modules split per topic via dynamic `import()` with `modulepreload` and hover prefetch — zero build step, `three.js` loaded only for 3D topics, and `KaTeX` loaded only for formula pages.
 - **Accessible & responsive.** Works with touch, mouse, and keyboard down to 360px wide, respecting light/dark preferences and `prefers-reduced-motion`.
 
-## Topics included
-- **Riemann versus Lebesgue integration** (`#riemann-vs-lebesgue`)
-- **The Cantor set and Lebesgue measure** (`#cantor-set`)
-- **Why the rationals have measure zero** (`#rationals-measure-zero`)
-- **The torus** (`#torus`)
-- Plus planned backlog topics across Analysis, Geometry, Fractals, Linear algebra, Complex analysis, and Dynamics.
+## Structure
+```
+index.html                  Shell & theme bootstrap
+src/
+  main.js                   Hash router, cached home list, topic preloading
+  style.css                 Palette tokens & layout
+  registry.js               Lightweight topic metadata catalog
+  lib/
+    dom.js                  Shared canvas, control, readout, and theme helpers
+    loaders.js              Lazy cached loaders for Three.js & KaTeX
+  topics/
+    lebesgue-measure.js     Lebesgue measure (outer measure by strip covers)
+    riemann-vs-lebesgue.js  Riemann versus Lebesgue integration
+    cantor-set.js           The Cantor set and Lebesgue measure
+    rationals-measure-zero.js Why the rationals have measure zero
+    torus.js                The torus (3D surface)
+```
 
 ## Local preview
-Open `index.html` directly or serve the directory locally:
+Serve the repository directory over HTTP (required for ES module imports):
 
 ```bash
 python3 -m http.server 8123
