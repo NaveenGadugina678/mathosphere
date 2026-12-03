@@ -552,6 +552,8 @@ h1.page-title {
 .canvas-interactive {
   cursor: pointer;
   touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .canvas-3d-wrap {

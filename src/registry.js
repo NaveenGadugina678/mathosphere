@@ -136,34 +136,38 @@ export const TOPICS = [
     title: 'A matrix acting on a cube',
     tag: 'Linear algebra',
     summary: 'Watch linear shear, rotation, and scaling deform the unit cube.',
-    status: 'planned',
+    status: 'ready',
+    hasMath: true,
     prerequisites: [],
-    related: ['eigenvectors', 'determinant-volume']
+    related: ['eigenvectors', 'determinant-volume', 'singular-values']
   },
   {
     slug: 'eigenvectors',
     title: 'Eigenvectors',
     tag: 'Linear algebra',
     summary: 'The rare directions that stay on their own span after a linear transformation.',
-    status: 'planned',
+    status: 'ready',
+    hasMath: true,
     prerequisites: ['matrix-on-cube'],
-    related: ['singular-values']
+    related: ['singular-values', 'determinant-volume']
   },
   {
     slug: 'determinant-volume',
     title: 'Determinant as volume scaling',
     tag: 'Linear algebra',
     summary: 'Seeing det(A) as the signed factor by which a matrix scales area or volume.',
-    status: 'planned',
+    status: 'ready',
+    hasMath: true,
     prerequisites: ['matrix-on-cube'],
-    related: ['singular-values']
+    related: ['singular-values', 'eigenvectors']
   },
   {
     slug: 'singular-values',
     title: 'Singular values as a sphere stretching into an ellipsoid',
     tag: 'Linear algebra',
     summary: 'Decomposing any matrix into rotate, stretch along perpendicular axes, and rotate again.',
-    status: 'planned',
+    status: 'ready',
+    hasMath: true,
     prerequisites: ['matrix-on-cube', 'eigenvectors'],
     related: ['determinant-volume']
   },
