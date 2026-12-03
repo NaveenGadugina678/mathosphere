@@ -12,27 +12,11 @@ A personal visual mathematics notebook made public — one interactive picture a
 
 ## Structure
 ```
-index.html                  Shell & theme bootstrap
+index.html        Shell & theme bootstrap
 src/
-  main.js                   Hash router, cached home list, topic preloading
-  style.css                 Palette tokens & layout
-  registry.js               Lightweight topic metadata catalog
-  lib/
-    dom.js                    Shared canvas, control, readout, and theme helpers
-    loaders.js                Lazy cached loaders for Three.js & KaTeX
-    stage3d.js                Shared WebGL stage, pointer-drag, and cleanup helper
-  topics/
-    lebesgue-measure.js       Lebesgue measure (outer measure by strip covers)
-    riemann-vs-lebesgue.js    Riemann versus Lebesgue integration
-    cantor-set.js             The Cantor set and Lebesgue measure
-    rationals-measure-zero.js Why the rationals have measure zero
-    torus.js                  The torus (3D surface)
-    mobius-and-klein-bottle.js Möbius strip and Klein bottle (3D one-sided surfaces)
-```
-
-## Local preview
-Serve the repository directory over HTTP (required for ES module imports):
-
-```bash
-python3 -m http.server 8123
+  main.js         Hash router, randomized home list, topic preloading
+  style.css       Palette tokens & layout
+  registry.js     Lightweight topic metadata catalog
+  lib/            Shared canvas, 3D stage, control, readout, and lazy loaders
+  topics/         Standalone module per topic
 ```

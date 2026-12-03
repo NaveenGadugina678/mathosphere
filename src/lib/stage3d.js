@@ -95,7 +95,13 @@ export async function mountStage3D(stage, controls, {
     needsRender = true;
   }
 
-  const sceneHandle = initScene({ THREE, scene, group, requestRender });
+  function setRotation(rx, ry) {
+    rotX = rx;
+    rotY = ry;
+    needsRender = true;
+  }
+
+  const sceneHandle = initScene({ THREE, scene, group, requestRender, setRotation });
 
   function resize() {
     const w = wrap.clientWidth;
