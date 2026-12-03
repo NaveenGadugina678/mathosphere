@@ -23,6 +23,14 @@ export const notes = [
   {
     type: 'p',
     html: 'Do the same twist-gluing to a hollow tube instead of a flat strip and you get a <strong>Klein bottle</strong>. In 3D space the neck has to curve around and pass through its own side wall to meet the top funnel, forming a closed one-sided surface with <strong>no edges, no inside, and no outside</strong>.'
+  },
+  {
+    type: 'p',
+    html: '<strong>Why they matter.</strong> Any tiny patch of a Möbius strip or Klein bottle looks completely ordinary, with a clear front and back — the twist only appears globally, after walking a full loop. That makes them the simplest <strong>non-orientable</strong> surfaces: shapes where no single “front versus back” or “clockwise” rule works everywhere at once.'
+  },
+  {
+    type: 'p',
+    html: 'They show that <strong>local flatness does not fix global shape</strong>. Ideas in calculus and physics that measure outward flow across a surface silently depend on two sides existing. Meanwhile, the Klein bottle’s crossing neck shows a smooth 2D surface can exist completely cleanly in its own right, even when 3D space is too cramped to hold it without self-intersection (it fits without overlap in 4D).'
   }
 ];
 
