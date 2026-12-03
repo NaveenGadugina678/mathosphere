@@ -18,14 +18,16 @@ src/
   style.css                 Palette tokens & layout
   registry.js               Lightweight topic metadata catalog
   lib/
-    dom.js                  Shared canvas, control, readout, and theme helpers
-    loaders.js              Lazy cached loaders for Three.js & KaTeX
+    dom.js                    Shared canvas, control, readout, and theme helpers
+    loaders.js                Lazy cached loaders for Three.js & KaTeX
+    stage3d.js                Shared WebGL stage, pointer-drag, and cleanup helper
   topics/
-    lebesgue-measure.js     Lebesgue measure (outer measure by strip covers)
-    riemann-vs-lebesgue.js  Riemann versus Lebesgue integration
-    cantor-set.js           The Cantor set and Lebesgue measure
+    lebesgue-measure.js       Lebesgue measure (outer measure by strip covers)
+    riemann-vs-lebesgue.js    Riemann versus Lebesgue integration
+    cantor-set.js             The Cantor set and Lebesgue measure
     rationals-measure-zero.js Why the rationals have measure zero
-    torus.js                The torus (3D surface)
+    torus.js                  The torus (3D surface)
+    mobius-and-klein-bottle.js Möbius strip and Klein bottle (3D one-sided surfaces)
 ```
 
 ## Local preview

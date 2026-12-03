@@ -71,10 +71,24 @@ function renderTopbar(title) {
   }
 }
 
-/* Prebuild home rows & lowercase search haystacks once for O(n) toggle without DOM churn */
+/* O(n) in-place Fisher–Yates shuffle so every open/refresh lists topics in a fresh random order */
+function shuffleTopics(list) {
+  const copy = list.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = (Math.random() * (i + 1)) | 0;
+    const tmp = copy[i];
+    copy[i] = copy[j];
+    copy[j] = tmp;
+  }
+  return copy;
+}
+
+/* Prebuild home rows & lowercase search haystacks once per page load */
 let homeNodesCache = null;
 function getHomeNodes() {
   if (homeNodesCache) return homeNodesCache;
+
+  const randomizedTopics = shuffleTopics(TOPICS);
 
   const intro = el('section', { className: 'reading-col' }, [
     el('h1', { className: 'page-title', textContent: 'Mathosphere' }),
@@ -96,7 +110,7 @@ function getHomeNodes() {
   const listEl = el('ul', { className: 'topic-list', 'aria-live': 'polite' });
   const emptyRow = el('li', { className: 'empty-list-msg', textContent: 'No topics match that filter.', hidden: true });
 
-  const entries = TOPICS.map((meta) => {
+  const entries = randomizedTopics.map((meta) => {
     const isPlanned = meta.status === 'planned';
     const link = el('a', {
       className: 'topic-row-title',

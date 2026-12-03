@@ -89,8 +89,9 @@ export const TOPICS = [
     slug: 'mobius-and-klein-bottle',
     title: 'Möbius strip and Klein bottle',
     tag: 'Geometry',
-    summary: 'Gluing rectangle edges with a half-twist to build one-sided non-orientable surfaces.',
-    status: 'planned',
+    summary: 'Gluing rectangle edges with a half-twist to build one-sided surfaces with no inside or outside.',
+    status: 'ready',
+    hasMath: true,
     prerequisites: ['torus'],
     related: ['parametric-surface-explorer']
   },
